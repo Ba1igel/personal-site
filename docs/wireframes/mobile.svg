@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" font-family="Arial, sans-serif" font-size="12">
+  <rect width="560" height="560" fill="#fff"/>
+  <text x="20" y="24" font-size="16" font-weight="bold">Low-fidelity wireframe — mobile (360–430 px)</text>
+  <g stroke="#555" fill="none">
+    <!-- Frame 1: Home, menu closed -->
+    <rect x="20" y="40" width="240" height="500" rx="18"/>
+    <text x="30" y="58" fill="#555" stroke="none">Home, menu closed</text>
+    <rect x="30" y="66" width="220" height="30" fill="#eee"/>
+    <circle cx="44" cy="81" r="8"/>
+    <rect x="110" y="72" width="96" height="18" rx="9"/><text x="116" y="85" fill="#333" stroke="none">ҚАЗ|РУС|ENG</text>
+    <text x="222" y="86" fill="#333" stroke="none" font-size="16">☰</text>
+    <text x="30" y="118" fill="#333" stroke="none">Hi, I'm</text>
+    <rect x="30" y="124" width="200" height="40" fill="#ddd"/><text x="38" y="149" fill="#333" stroke="none">H1: Name (2 lines)</text>
+    <rect x="30" y="172" width="120" height="14" rx="7"/><rect x="30" y="190" width="70" height="14" rx="7"/><rect x="106" y="190" width="80" height="14" rx="7"/>
+    <line x1="30" y1="218" x2="240" y2="218"/><line x1="30" y1="228" x2="240" y2="228"/><line x1="30" y1="238" x2="240" y2="238"/><line x1="30" y1="248" x2="200" y2="248"/>
+    <rect x="30" y="260" width="110" height="26" rx="13" fill="#ccc"/><rect x="146" y="260" width="90" height="26" rx="13"/>
+    <circle cx="140" cy="340" r="44"/><text x="112" y="344" fill="#333" stroke="none">ball</text>
+    <text x="30" y="406" fill="#333" stroke="none" font-weight="bold">In short (2 × 2)</text>
+    <rect x="30" y="414" width="102" height="44"/><rect x="138" y="414" width="102" height="44"/>
+    <rect x="30" y="464" width="102" height="44"/><rect x="138" y="464" width="102" height="44"/>
+    <text x="30" y="528" fill="#555" stroke="none">cards stack in one column ↓</text>
+
+    <!-- Frame 2: menu open -->
+    <rect x="300" y="40" width="240" height="500" rx="18"/>
+    <text x="310" y="58" fill="#555" stroke="none">Menu open (button → ✕)</text>
+    <rect x="310" y="66" width="220" height="30" fill="#eee"/>
+    <circle cx="324" cy="81" r="8"/>
+    <rect x="390" y="72" width="96" height="18" rx="9"/><text x="396" y="85" fill="#333" stroke="none">ҚАЗ|РУС|ENG</text>
+    <text x="502" y="86" fill="#333" stroke="none" font-size="16">✕</text>
+    <rect x="310" y="100" width="220" height="150" fill="#f6f6f6"/>
+    <rect x="318" y="108" width="204" height="24" fill="#ddd"/><text x="326" y="124" fill="#333" stroke="none">Home (current)</text>
+    <text x="326" y="152" fill="#333" stroke="none">Education</text>
+    <text x="326" y="180" fill="#333" stroke="none">Projects</text>
+    <text x="326" y="208" fill="#333" stroke="none">Beyond code</text>
+    <text x="326" y="236" fill="#333" stroke="none">Contact</text>
+    <text x="310" y="280" fill="#333" stroke="none">page content below</text>
+    <rect x="310" y="290" width="220" height="60" fill="#eee"/>
+    <text x="310" y="380" fill="#555" stroke="none">Esc, a link or ✕ closes</text>
+    <text x="310" y="398" fill="#555" stroke="none">the menu; aria-expanded</text>
+    <text x="310" y="416" fill="#555" stroke="none">reports its state.</text>
+  </g>
+</svg>

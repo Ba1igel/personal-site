@@ -1,0 +1,85 @@
+%% UML class diagram of the main modules and components.
+classDiagram
+  direction LR
+  class App {
+    +route: Route
+    +lang: Lang
+    redirects "/" to preferred language
+    moves focus to h1 after navigation
+  }
+  class Router {
+    <<module router.ts>>
+    +PAGES: PageId[]
+    +pathFor(lang, page) string
+    +parsePath(pathname) Route
+    +navigate(path)
+    +useRoute()
+    +interceptLinkClicks(event)
+  }
+  class Route {
+    +lang: Lang | null
+    +page: PageId | notFound
+  }
+  class I18n {
+    <<module i18n/index.ts>>
+    +DICTS: Record~Lang, Dict~
+    +preferredLang() Lang
+    +rememberLang(lang)
+    +browserLang(list) Lang
+  }
+  class Dict {
+    <<interface>>
+    meta, nav, ui
+    home, education, projects
+    life, contact, notFound
+  }
+  class Meta {
+    <<module lib/meta.ts>>
+    +applyPageMeta(lang, route)
+  }
+  class Validation {
+    <<module lib/validation.ts>>
+    +CONTACT_LIMITS
+    +validateContact(input) ContactErrors
+  }
+  class ContactApi {
+    <<module lib/contactApi.ts>>
+    +sendContact(payload) ok|rate|error
+  }
+  class ContentData {
+    <<module content/*.ts>>
+    PROJECTS, SKILLS, SUBJECT_IDS
+  }
+  class Header
+  class LanguageSwitcher
+  class Footer
+  class Pages {
+    Home, Education, Projects
+    Life, Contact, NotFound
+  }
+  class HeroUI {
+    <<library>>
+    Button, Card, Chip, Alert
+    TextField, Input, TextArea
+  }
+  class ContactPhp {
+    <<server contact.php>>
+    validates, rate-limits
+    appends messages.jsonl
+  }
+
+  App --> Router : uses
+  App --> I18n
+  App --> Meta
+  App *-- Header
+  App *-- Footer
+  App *-- Pages
+  Router ..> Route : returns
+  I18n o-- "3" Dict : kk, ru, en
+  Header *-- LanguageSwitcher
+  Pages --> HeroUI
+  Pages --> ContentData
+  Pages --> Validation : Contact
+  Pages --> ContactApi : Contact
+  ContactApi ..> ContactPhp : HTTPS POST JSON
+  Validation .. ContactPhp : same limits

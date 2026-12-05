@@ -1,0 +1,52 @@
+# Apache settings for InfinityFree (htdocs). See docs/design.md, "Deployment".
+
+Options -Indexes
+AddDefaultCharset UTF-8
+AddType image/svg+xml .svg
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. Always use HTTPS (InfinityFree's recommended rule; the proxy sets X-Forwarded-Proto).
+  #    Turn on the free SSL certificate for the subdomain first, or this rule loops.
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # 2. Never serve the folder with contact-form messages and the salt.
+  RewriteRule ^private(/|$) - [F,L]
+
+  # 3. Single-page app: any path that is not a real file goes to index.html,
+  #    so /ru/projects works after a reload or from a shared link.
+  #    A missing file under /assets/ gets a real 404, not the HTML page (review R-12).
+  RewriteCond %{REQUEST_URI} !^/assets/
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # frame-ancestors only works as a header, not in the <meta> CSP (review R-8);
+  # it is combined with the full policy in index.html.
+  Header always set Content-Security-Policy "frame-ancestors 'none'"
+  # HSTS with one day only: if the free certificate ever lapses, visitors are not locked out for a year.
+  Header always set Strict-Transport-Security "max-age=86400"
+
+  # index.html must be re-checked so a new release is picked up at once;
+  # files in /assets have a content hash in the name and can be cached for a year.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+</IfModule>

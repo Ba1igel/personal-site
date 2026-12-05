@@ -1,0 +1,16 @@
+%% Sitemap. Every page exists under /kk/, /ru/ and /en/.
+flowchart TD
+  root["/ (redirect to preferred language)"] --> home
+  subgraph lang["/{lang}/  — lang = kk | ru | en"]
+    home["Home /{lang}/<br/>intro · facts · plans"]
+    edu["Education /{lang}/education<br/>KBTU · school · subjects"]
+    proj["Projects /{lang}/projects<br/>8 projects · tools"]
+    life["Beyond code /{lang}/life<br/>streetball · blog · code"]
+    contact["Contact /{lang}/contact<br/>channels · form · privacy"]
+    nf["404 /{lang}/anything-else"]
+  end
+  home --- edu & proj & life & contact
+  contact -. "POST JSON" .-> php["/contact.php"]
+  php -. "append" .-> priv[("/private/messages.jsonl<br/>403 for the web")]
+  proj -. "new tab" .-> gh["github.com/Ba1igel"]
+  contact -. "new tab" .-> tg["t.me/Bakajanaia"]

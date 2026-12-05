@@ -1,0 +1,271 @@
+/* Tailwind CSS v4 + HeroUI v3. The dark theme is fixed by class="dark" on <html>.
+   "@heroui/styles" as a whole loads the CSS of all ~80 components (690 kB); this
+   site imports only the ten it uses on every page (design decision DD-03, NFR-04);
+   the gallery's Tabs and Modal styles load with its own chunk (gallery.css). */
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "@heroui/styles/base" layer(base);
+@import "@heroui/styles/components/alert.css" layer(components);
+@import "@heroui/styles/components/button.css" layer(components);
+@import "@heroui/styles/components/card.css" layer(components);
+@import "@heroui/styles/components/chip.css" layer(components);
+@import "@heroui/styles/components/description.css" layer(components);
+@import "@heroui/styles/components/field-error.css" layer(components);
+@import "@heroui/styles/components/input.css" layer(components);
+@import "@heroui/styles/components/label.css" layer(components);
+@import "@heroui/styles/components/textarea.css" layer(components);
+@import "@heroui/styles/components/textfield.css" layer(components);
+@import "@heroui/styles/themes/default" layer(theme);
+@import "@heroui/styles/utilities";
+@import "@heroui/styles/variants";
+
+/* Personal accent: basketball orange instead of HeroUI blue. Every derived colour
+   (accent-hover, accent-soft, focus ring) is computed from --accent. */
+:root.dark {
+  --accent: oklch(0.74 0.17 52);
+  --accent-foreground: oklch(0.18 0.02 50);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, color-mix(in oklab, var(--accent) 14%, transparent), transparent 70%),
+    radial-gradient(40rem 24rem at -10% 30%, color-mix(in oklab, var(--accent) 6%, transparent), transparent 70%),
+    var(--background);
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+
+/* Visible keyboard focus everywhere, also on plain links */
+a:focus-visible,
+[tabindex="-1"]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+h1[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-weight: 600;
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--foreground) 30%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Reveal-on-scroll animation (Reveal.tsx). Content is visible without JS and
+   for people who ask the system for reduced motion. */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.page-enter {
+  animation: page-enter 0.45s ease both;
+}
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Basketball court lines behind the hero, fading out at the edges */
+.court-bg {
+  opacity: 0.16;
+  mask-image: radial-gradient(ellipse at center, #000 35%, transparent 75%);
+}
+
+/* Scoreboard numbers: orange "LED" digits */
+.scoreboard-digits {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 18px color-mix(in oklab, var(--accent) 55%, transparent);
+}
+
+/* Pulsing "live" dot next to the current semester's subjects (stops after 3 pulses) */
+.live-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 9999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 60%, transparent);
+  animation: live-pulse 1.6s ease-out 3;
+}
+@keyframes live-pulse {
+  to {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+.hero-badge {
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+}
+
+/* Three slow turns, then it stops (WCAG 2.2.2: no endless motion; review R-12) */
+.ball {
+  animation: spin 4s ease-out 3;
+}
+
+/* Bouncing ball next to the portrait (Basketball.tsx). Four layers so each
+   motion has its own timing: height (gravity), squash on impact, spin, shadow.
+   The bounces lose height and the ball comes to rest after 2.6 s. */
+.bouncing-ball {
+  cursor: pointer;
+  width: 72px;
+  height: 72px;
+  -webkit-tap-highlight-color: transparent;
+}
+.bb-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.bb-height {
+  animation: bb-height 2.6s both;
+}
+.bb-squash {
+  transform-origin: 50% 100%;
+  animation: bb-squash 2.6s both;
+}
+.bb-spin {
+  display: block;
+  filter: drop-shadow(0 6px 14px rgb(244 123 32 / 0.35));
+  animation: bb-spin 2.6s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+}
+.bb-shadow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -6px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.7), transparent);
+  animation: bb-shadow 2.6s both;
+}
+@keyframes bb-height {
+  0% { transform: translateY(-150px); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  22% { transform: translateY(0); animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1); }
+  40% { transform: translateY(-66px); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  55% { transform: translateY(0); animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1); }
+  66% { transform: translateY(-28px); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  76% { transform: translateY(0); animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1); }
+  83% { transform: translateY(-10px); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  89% { transform: translateY(0); animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1); }
+  94% { transform: translateY(-3px); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  100% { transform: translateY(0); }
+}
+@keyframes bb-squash {
+  0%, 20.5%, 24%, 53.5%, 57%, 75%, 78%, 100% { transform: none; }
+  22% { transform: scale(1.2, 0.8); }
+  55% { transform: scale(1.12, 0.88); }
+  76% { transform: scale(1.06, 0.94); }
+}
+@keyframes bb-spin {
+  from { transform: rotate(-200deg); }
+  to { transform: rotate(160deg); }
+}
+@keyframes bb-shadow {
+  0% { transform: scale(0.35); opacity: 0.2; animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  22% { transform: scale(1); opacity: 1; animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1); }
+  40% { transform: scale(0.6); opacity: 0.5; animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  55% { transform: scale(1); opacity: 1; animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1); }
+  66% { transform: scale(0.8); opacity: 0.75; }
+  76%, 100% { transform: scale(1); opacity: 1; }
+}
+
+/* Scroll progress ball under the header (Basketball.tsx). Hidden unless the
+   browser supports scroll-driven animations. */
+.scroll-track {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-track {
+    display: block;
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 2px;
+    pointer-events: none;
+  }
+  .scroll-line {
+    height: 100%;
+    background: linear-gradient(90deg, transparent, var(--accent));
+    transform-origin: 0 50%;
+    animation: scroll-fill linear both;
+    animation-timeline: scroll(root);
+  }
+  .scroll-ball {
+    position: absolute;
+    top: -6px;
+    animation: scroll-roll linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes scroll-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes scroll-roll {
+  from { left: 0; transform: translateX(0) rotate(0deg); }
+  to { left: 100%; transform: translateX(-100%) rotate(1440deg); }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .page-enter,
+  .live-dot,
+  .ball,
+  .bb-height,
+  .bb-squash,
+  .bb-spin,
+  .bb-shadow {
+    animation: none;
+  }
+}

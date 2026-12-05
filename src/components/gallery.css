@@ -1,0 +1,6 @@
+/* Styles only the photo gallery needs (HeroUI Tabs and Modal). Loaded with the
+   lazily imported Gallery chunk, so other pages do not download them (NFR-04). */
+@reference "../styles.css";
+@import "@heroui/styles/components/close-button.css" layer(components);
+@import "@heroui/styles/components/modal.css" layer(components);
+@import "@heroui/styles/components/tabs.css" layer(components);

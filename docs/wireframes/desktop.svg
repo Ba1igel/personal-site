@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Arial, sans-serif" font-size="12">
+  <rect width="1000" height="560" fill="#fff"/>
+  <text x="20" y="24" font-size="16" font-weight="bold">Low-fidelity wireframe — desktop (≥ 1024 px)</text>
+  <g stroke="#555" fill="none">
+    <!-- Frame 1: Home -->
+    <rect x="20" y="40" width="470" height="500"/>
+    <text x="30" y="58" fill="#555" stroke="none">Home /{lang}/</text>
+    <rect x="30" y="66" width="450" height="30" fill="#eee"/>
+    <circle cx="45" cy="81" r="8"/><text x="58" y="85" fill="#333" stroke="none">Name</text>
+    <rect x="120" y="74" width="230" height="14"/><text x="126" y="85" fill="#333" stroke="none" font-size="9">Home · Education · Projects · Beyond · Contact</text>
+    <rect x="365" y="72" width="105" height="18" rx="9"/><text x="373" y="85" fill="#333" stroke="none" font-size="9">ҚАЗ | РУС | ENG</text>
+    <text x="30" y="120" fill="#333" stroke="none">Hi, I'm</text>
+    <rect x="30" y="128" width="260" height="30" fill="#ddd"/><text x="40" y="148" fill="#333" stroke="none" font-size="14">H1: Baigel Chinaliyev</text>
+    <rect x="30" y="166" width="70" height="14" rx="7"/><rect x="106" y="166" width="70" height="14" rx="7"/><rect x="182" y="166" width="70" height="14" rx="7"/>
+    <text x="30" y="198" fill="#333" stroke="none">Introduction paragraph (3–4 lines)</text>
+    <line x1="30" y1="206" x2="290" y2="206"/><line x1="30" y1="216" x2="290" y2="216"/><line x1="30" y1="226" x2="250" y2="226"/>
+    <rect x="30" y="238" width="110" height="26" rx="13" fill="#ccc"/><text x="42" y="255" fill="#333" stroke="none">See my projects →</text>
+    <rect x="150" y="238" width="90" height="26" rx="13"/><text x="162" y="255" fill="#333" stroke="none">Contact me</text>
+    <circle cx="390" cy="190" r="70"/><text x="350" y="194" fill="#333" stroke="none">ball graphic</text>
+    <text x="30" y="292" fill="#333" stroke="none" font-weight="bold">H2: In short</text>
+    <rect x="30" y="300" width="104" height="50"/><rect x="142" y="300" width="104" height="50"/><rect x="254" y="300" width="104" height="50"/><rect x="366" y="300" width="104" height="50"/>
+    <text x="38" y="330" fill="#333" stroke="none">fact ×4</text>
+    <text x="30" y="372" fill="#333" stroke="none" font-weight="bold">H2: On this site</text>
+    <rect x="30" y="380" width="216" height="40"/><rect x="254" y="380" width="216" height="40"/>
+    <rect x="30" y="426" width="216" height="40"/><rect x="254" y="426" width="216" height="40"/>
+    <text x="38" y="404" fill="#333" stroke="none">page card → (×4)</text>
+    <text x="30" y="486" fill="#333" stroke="none" font-weight="bold">H2: What's next</text>
+    <rect x="30" y="494" width="140" height="36"/><rect x="180" y="494" width="140" height="36"/><rect x="330" y="494" width="140" height="36"/>
+    <text x="38" y="516" fill="#333" stroke="none">plan 01 / 02 / 03</text>
+
+    <!-- Frame 2: Contact -->
+    <rect x="510" y="40" width="470" height="500"/>
+    <text x="520" y="58" fill="#555" stroke="none">Contact /{lang}/contact</text>
+    <rect x="520" y="66" width="450" height="30" fill="#eee"/><text x="530" y="85" fill="#333" stroke="none">same header on every page</text>
+    <rect x="520" y="110" width="200" height="30" fill="#ddd"/><text x="530" y="130" fill="#333" stroke="none" font-size="14">H1: Contact</text>
+    <line x1="520" y1="152" x2="900" y2="152"/>
+    <rect x="520" y="164" width="220" height="50"/><text x="530" y="193" fill="#333" stroke="none">Telegram @… →</text>
+    <rect x="750" y="164" width="220" height="50"/><text x="760" y="193" fill="#333" stroke="none">GitHub Ba1igel →</text>
+    <rect x="520" y="228" width="260" height="290"/>
+    <text x="530" y="248" fill="#333" stroke="none" font-weight="bold">H2: Leave a message</text>
+    <text x="530" y="268" fill="#333" stroke="none">Your name *</text><rect x="530" y="274" width="240" height="22"/>
+    <text x="530" y="314" fill="#333" stroke="none">How to reply</text><rect x="530" y="320" width="240" height="22"/>
+    <text x="530" y="360" fill="#333" stroke="none">Message *</text><rect x="530" y="366" width="240" height="80"/>
+    <text x="530" y="460" fill="#a33" stroke="none">error text appears under a field</text>
+    <rect x="530" y="474" width="90" height="26" rx="13" fill="#ccc"/><text x="545" y="491" fill="#333" stroke="none">Send</text>
+    <rect x="790" y="228" width="180" height="290"/>
+    <text x="800" y="248" fill="#333" stroke="none" font-weight="bold">H2: Privacy</text>
+    <text x="800" y="270" fill="#333" stroke="none">• no trackers</text>
+    <text x="800" y="290" fill="#333" stroke="none">• messages private, 30 days</text>
+    <text x="800" y="310" fill="#333" stroke="none">• hosting cookie</text>
+    <text x="800" y="330" fill="#333" stroke="none">• nothing sensitive published</text>
+  </g>
+</svg>

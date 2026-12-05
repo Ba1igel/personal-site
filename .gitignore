@@ -1,0 +1,18 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.log
+.env
+.env.*
+# Messages and salt written by contact.php on the server, never in git
+public/private/*.jsonl
+public/private/*.json
+public/private/salt.txt
+# Generated submission files (built by tools/, kept outside git)
+submission/
+# Personal submission data (student ID), not published
+tools/submission.json
+
+# Original photos (may contain GPS/camera metadata); only processed copies in public/photos are published
+photos/

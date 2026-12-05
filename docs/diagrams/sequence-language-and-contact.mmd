@@ -1,0 +1,38 @@
+%% UML sequence diagram: switching language, then sending the contact form.
+sequenceDiagram
+  autonumber
+  actor V as Visitor
+  participant B as Browser (React app)
+  participant R as router.ts
+  participant I as i18n (kk/ru/en.ts)
+  participant M as meta.ts
+  participant S as Apache + contact.php
+  participant F as private/ files
+
+  V->>B: clicks "РУС" on /en/projects
+  B->>R: interceptLinkClicks → navigate("/ru/projects")
+  R->>R: history.pushState, parsePath → {lang: ru, page: projects}
+  R-->>B: route changed (re-render)
+  B->>I: DICTS.ru
+  B->>M: applyPageMeta(ru, projects)
+  M-->>B: html lang="ru", title, description, hreflang
+  B->>B: localStorage "lang" = ru, focus <h1>
+  B-->>V: same page in Russian
+
+  V->>B: fills the form, presses "Отправить"
+  B->>B: validateContact(values)
+  alt invalid input
+    B-->>V: errors in Russian next to fields, focus first error
+  else valid input
+    B->>S: POST /contact.php {name, reply, message, lang, website}
+    S->>S: method, origin, size, honeypot, same validation rules
+    S->>F: visitor code HMAC(IP, secret + 10-min window) → rate.json (max 3)
+    alt over the limit
+      S-->>B: 429
+      B-->>V: "Слишком много сообщений…" + Telegram link
+    else accepted
+      S->>F: append record to messages.jsonl (no IP)
+      S-->>B: 200 {"ok": true}
+      B-->>V: "Спасибо! Сообщение доставлено."
+    end
+  end

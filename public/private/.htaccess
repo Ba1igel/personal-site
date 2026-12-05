@@ -1,0 +1,9 @@
+# Messages from the contact form and the rate-limit salt live here.
+# Deny every web request (Apache 2.4 and 2.2 syntax).
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>
