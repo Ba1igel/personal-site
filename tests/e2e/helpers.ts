@@ -21,7 +21,14 @@ export function watchErrors(page: Page): string[] {
   const problems: string[] = [];
   page.on("console", (msg) => msg.type() === "error" && problems.push(`console: ${msg.text()}`));
   page.on("pageerror", (err) => problems.push(`pageerror: ${err.message}`));
-  page.on("requestfailed", (req) => problems.push(`requestfailed: ${req.url()}`));
+  page.on("requestfailed", (req) => {
+    const reason = req.failure()?.errorText ?? "";
+    // The browser cancels requests of a page the test is already leaving (for
+    // example the favicon on the slow live host). Missing files still show up
+    // as HTTP >= 400 below, other network errors are still reported.
+    if (reason === "net::ERR_ABORTED") return;
+    problems.push(`requestfailed: ${req.url()} ${reason}`);
+  });
   page.on("response", (res) => res.status() >= 400 && problems.push(`HTTP ${res.status()}: ${res.url()}`));
   return problems;
 }

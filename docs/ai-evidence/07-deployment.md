@@ -49,6 +49,11 @@ $ BASE_URL=https://baigel-projecto.free.nf npx playwright test --project=chrome-
   54 passed (3.1m)
 ```
 
-T-24 passed on retry; the first try failed because one `favicon.svg` request failed on the free host. It is recorded as a hosting limitation, not hidden.
+T-24 passed only on retry. The AI first recorded this as a hosting limitation. After the final upload the same test and T-15 were flaky again, so it looked closer at the failure: the request had `net::ERR_ABORTED`, meaning the browser itself cancelled the favicon request because the test was already opening the next page. T-15 also hit the 30 s test limit on the slow host (15 pages). **Corrected:** the error watcher ignores requests the browser cancels on leaving a page (missing files are still caught as HTTP ≥ 400), and deployed runs get a 90 s limit. Final run with retries switched off:
+
+```text
+  3 skipped
+  55 passed (2.7m)
+```
 
 **What the author verified:** the live site in their own browser, and that `/private/` shows InfinityFree's 403 page.

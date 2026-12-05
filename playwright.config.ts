@@ -7,7 +7,8 @@ const deployedUrl = process.env.BASE_URL;
 
 export default defineConfig({
   testDir: "tests/e2e",
-  timeout: 30_000,
+  // The free live host needs about 2 s per page; T-15 opens 15 pages.
+  timeout: deployedUrl ? 90_000 : 30_000,
   retries: deployedUrl ? 1 : 0,
   reporter: [["list"], ["html", { open: "never", outputFolder: "test-results/html" }]],
   outputDir: "test-results/artifacts",

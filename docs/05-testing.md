@@ -13,7 +13,7 @@
 
 ## 5.2 Executed tests
 
-Local results from 5 December 2026 after the basketball redesign and the photo gallery (`npm test`: 22/22; `npm run e2e`: 68 passed, 19 skipped). Each test runs in three browser projects. Skipped by design: T-06 is mobile-only, T-14 and T-23 are desktop-only, and T-18…T-22 run only against the deployed site. Deployed results (5 December 2026, `BASE_URL=https://baigel-projecto.free.nf`, Chrome desktop + mobile Chrome): 54 passed, 1 flaky (T-24 passed on retry after one failed `favicon.svg` request on the free host), 3 skipped by design.
+Local results from 5 December 2026 after the basketball redesign and the photo gallery (`npm test`: 22/22; `npm run e2e`: 68 passed, 19 skipped). Each test runs in three browser projects. Skipped by design: T-06 is mobile-only, T-14 and T-23 are desktop-only, and T-18…T-22 run only against the deployed site. Deployed results (5 December 2026, `BASE_URL=https://baigel-projecto.free.nf`, Chrome desktop + mobile Chrome): 55 passed with retries switched off, 3 skipped by design.
 
 | ID | Test | Category | Chrome | Edge | Mobile Chrome |
 |---|---|---|---|---|---|

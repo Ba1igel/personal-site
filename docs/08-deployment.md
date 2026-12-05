@@ -8,7 +8,7 @@
 | Public URL | https://baigel-projecto.free.nf (Kazakh `/kk/`, Russian `/ru/`, English `/en/`) |
 | HTTPS | Free InfinityFree subdomains are already covered by InfinityFree's own certificate (the dashboard refuses a separate certificate for them); `.htaccess` redirects http → https |
 | Upload method | InfinityFree File Manager (browser), "Zip & Extract" upload of one archive with the contents of `dist/`; no FTP password stored anywhere |
-| Release | git tag `v1.0`, commit {{COMMIT}} |
+| Release | git tag `v1.0`, commit `34ca688` (the code that is deployed) |
 | Launch date | 5 December 2026 |
 
 ## 8.2 Steps
@@ -29,7 +29,7 @@ Deployed on 5 December 2026 to https://baigel-projecto.free.nf.
 
 | Check | Result |
 |---|---|
-| Deployed test run, Chrome desktop + mobile Chrome (`BASE_URL=https://baigel-projecto.free.nf`) | 54 passed, 1 flaky (T-24, passed on retry: one `favicon.svg` request failed on the free host), 3 skipped by design |
+| Deployed test run, Chrome desktop + mobile Chrome (`BASE_URL=https://baigel-projecto.free.nf`) | 55 passed with retries switched off, 3 skipped by design |
 | T-18 HTTPS and http → https redirect | Pass |
 | T-19 deep link after reload | Pass |
 | T-20 `/private/` blocked | Pass: Apache answers 403, InfinityFree turns it into a redirect to `errors.infinityfree.net/errors/403/` |
@@ -47,7 +47,7 @@ The first deployed run failed 12 of 58 tests. The failures came from the hosting
 
 ## 8.5 Hosting limitations
 
-- Free InfinityFree servers can be slow and occasionally unavailable; there is no uptime guarantee (one asset request failed once during the deployed test run).
+- Free InfinityFree servers can be slow and occasionally unavailable; there is no uptime guarantee (a full run of the 15-page test takes about 20 s instead of 3 s locally).
 - InfinityFree replaces the site's own error responses (403) with a redirect to its error pages.
 - InfinityFree shows a JavaScript/cookie anti-bot check to first-time visitors; tools without JavaScript (some link previews, `curl`) may receive that page instead of the site.
 - The site does not use `mail()` (InfinityFree's free plan limits it, and e-mail would need extra setup), so form messages are read in the File Manager instead of arriving by e-mail.
